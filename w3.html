@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTTI RYK | Technical & Vocational Excellence</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --primary-red: #dc3545; --dark-bg: #0b0b0b; --card-bg: #161616; }
+        body { font-family: 'Poppins', sans-serif; background-color: black; color: white; scroll-behavior: smooth; }
+        
+        .navbar { background: rgba(0,0,0,0.9); border-bottom: 1px solid #333; }
+        
+        /* Sections */
+        .hero { height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1350&q=80'); background-size: cover; }
+        
+        /* Department Card */
+        .dept-card { background: var(--card-bg); border: 2px solid #222; padding: 40px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+        .dept-card:hover { border-color: var(--primary-red); transform: translateY(-10px); }
+
+        /* Bootcamp Card */
+        .bootcamp-card { background: #111; border-left: 5px solid var(--primary-red); padding: 25px; border-radius: 10px; cursor: pointer; transition: 0.3s; height: 100%; }
+        .bootcamp-card:hover { background: #1a1a1a; transform: scale(1.03); }
+
+        /* Course List */
+        .course-item { display: block; padding: 12px; margin-bottom: 10px; background: #222; border-radius: 8px; color: white; text-decoration: none; transition: 0.3s; border-left: 3px solid var(--primary-red); }
+        .course-item:hover { background: #333; padding-left: 20px; color: var(--primary-red); }
+
+        /* Modal Customization */
+        .modal-content { background: var(--dark-bg); border: 1px solid var(--primary-red); border-radius: 20px; }
+        .modal-header { border-bottom: 1px solid #333; }
+        .badge-info { background: var(--primary-red); color: white; padding: 6px 15px; border-radius: 50px; font-size: 0.8rem; margin-right: 5px; }
+
+        .form-control { background: #111; border: 1px solid #333; color: white; padding: 12px; }
+        .form-control:focus { background: #1a1a1a; border-color: var(--primary-red); color: white; box-shadow: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">GTTI <span class="text-danger">RYK</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#departments">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bootcamp">Bootcamp</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-danger text-white px-4 rounded-pill" href="#admission">Apply Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container">
+            <h1 class="display-2 fw-bold">Master Your <span class="text-danger">Future</span></h1>
+            <p class="lead text-secondary">Government Technical Training Institute, Rahim Yar Khan</p>
+            <a href="#departments" class="btn btn-outline-danger btn-lg rounded-pill mt-3">View All Courses</a>
+        </div>
+    </header>
+
+    <section id="departments" class="py-5 bg-black">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Our <span class="text-danger">Departments</span></h2>
+            <div id="deptCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="3000">
+                        <div class="dept-card text-center mx-auto" style="max-width: 600px;" data-bs-toggle="modal" data-bs-target="#itModal">
+                            <i class="fas fa-laptop-code fa-4x text-danger mb-3"></i>
+                            <h3>IT Department</h3>
+                            <p class="text-secondary">Web, Graphics, Cyber & More</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <div class="dept-card text-center mx-auto" style="max-width: 600px;" data-bs-toggle="modal" data-bs-target="#mechModal">
+                            <i class="fas fa-tools fa-4x text-danger mb-3"></i>
+                            <h3>Mechanical Department</h3>
+                            <p class="text-secondary">Auto, CNC, HVAC & Welding</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <div class="dept-card text-center mx-auto" style="max-width: 600px;" data-bs-toggle="modal" data-bs-target="#engModal">
+                            <i class="fas fa-bolt fa-4x text-danger mb-3"></i>
+                            <h3>Engineering Department</h3>
+                            <p class="text-secondary">Electrical, Solar & Civil</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bootcamp" class="py-5 bg-dark">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Skill <span class="text-danger">Boot Camp</span></h2>
+            <div class="row g-4">
+                <div class="col-md-4" onclick="showDetails('Freelancing Bootcamp', '2 Months', 'Metric', 'Master Fiverr, Upwork, and Proposal Writing to earn in USD.')">
+                    <div class="bootcamp-card">
+                        <h4 class="text-danger">Freelancing</h4>
+                        <p class="text-secondary small">Start your online earning journey.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" onclick="showDetails('Digital Marketing', '3 Months', 'Metric', 'Learn FB Ads, SEO, and Content Strategy for businesses.')">
+                    <div class="bootcamp-card">
+                        <h4 class="text-danger">Digital Marketing</h4>
+                        <p class="text-secondary small">Professional Social Media growth.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" onclick="showDetails('UI/UX Design', '2 Months', 'Metric', 'Design mobile apps and websites using Figma.')">
+                    <div class="bootcamp-card">
+                        <h4 class="text-danger">UI/UX Design</h4>
+                        <p class="text-secondary small">Modern interface designing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admission" class="py-5 container">
+        <div class="bg-dark p-5 rounded-4 border border-secondary shadow-lg">
+            <h2 class="text-center fw-bold mb-4">Admission <span class="text-danger">2025</span></h2>
+            <form id="admissionForm" class="row g-3">
+                <div class="col-md-6"><input type="text" class="form-control" placeholder="Full Name" required></div>
+                <div class="col-md-6"><input type="email" class="form-control" placeholder="Email Address" required></div>
+                <div class="col-md-12">
+                    <select class="form-select bg-dark text-white border-secondary p-3">
+                        <option>Choose Department</option>
+                        <option>IT Department</option>
+                        <option>Mechanical Department</option>
+                        <option>Engineering Department</option>
+                    </select>
+                </div>
+                <div class="col-12"><button class="btn btn-danger w-100 py-3 fw-bold rounded-pill">SUBMIT APPLICATION</button></div>
+            </form>
+        </div>
+    </section>
+
+    <div class="modal fade" id="itModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">IT Department (6 Courses)</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <a href="#" class="course-item" onclick="showDetails('Web Dev', '6 Months', 'Metric', 'Full stack development with HTML, CSS, JS, and Node.')">Web Development</a>
+                    <a href="#" class="course-item" onclick="showDetails('Graphic Design', '3 Months', 'Middle', 'Professional designing using Adobe Suite.')">Graphic Design</a>
+                    <a href="#" class="course-item" onclick="showDetails('Cyber Security', '6 Months', 'Metric', 'Network defense and ethical hacking.')">Cyber Security</a>
+                    <a href="#" class="course-item" onclick="showDetails('CIT', '3 Months', 'Metric', 'Computer Applications and Office Management.')">Office Management</a>
+                    <a href="#" class="course-item" onclick="showDetails('Python', '6 Months', 'Metric', 'Data science and AI basics with Python.')">Python Programming</a>
+                    <a href="#" class="course-item" onclick="showDetails('E-Commerce', '3 Months', 'Metric', 'Online store management and Amazon dropshipping.')">E-Commerce</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="mechModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Mechanical Department (6 Courses)</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <a href="#" class="course-item" onclick="showDetails('Auto Mechanic', '1 Year', 'Middle', 'Engine repair and EFI system tuning.')">Auto Mechanic</a>
+                    <a href="#" class="course-item" onclick="showDetails('CNC Machine', '6 Months', 'Metric', 'Programming and operating CNC lath machines.')">CNC Machine Operator</a>
+                    <a href="#" class="course-item" onclick="showDetails('HVAC', '6 Months', 'Middle', 'Air conditioning and refrigeration systems.')">HVAC Technician</a>
+                    <a href="#" class="course-item" onclick="showDetails('Welding', '3 Months', 'None', 'X-Ray and Gas welding techniques.')">Welding & Fabrication</a>
+                    <a href="#" class="course-item" onclick="showDetails('Tractor Repair', '6 Months', 'Middle', 'Agricultural machinery maintenance.')">Tractor Mechanic</a>
+                    <a href="#" class="course-item" onclick="showDetails('Machinist', '1 Year', 'Metric', 'Industrial machine parts production.')">Machinist</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="engModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Engineering Department (6 Courses)</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <a href="#" class="course-item" onclick="showDetails('Electrician', '6 Months', 'Middle', 'Industrial and domestic wiring.')">Industrial Electrician</a>
+                    <a href="#" class="course-item" onclick="showDetails('Solar Tech', '3 Months', 'Metric', 'Photovoltaic panel installation and repair.')">Solar Technician</a>
+                    <a href="#" class="course-item" onclick="showDetails('Electronics', '6 Months', 'Metric', 'PCB repair and mobile hardware.')">Electronics Repairing</a>
+                    <a href="#" class="course-item" onclick="showDetails('Civil Surveyor', '1 Year', 'Metric', 'Land measurement and mapping.')">Civil Surveyor</a>
+                    <a href="#" class="course-item" onclick="showDetails('Quantity Surveyor', '6 Months', 'Metric', 'Construction costing and estimation.')">Quantity Surveyor</a>
+                    <a href="#" class="course-item" onclick="showDetails('AutoCAD', '3 Months', 'Metric', 'Computer-aided design for buildings.')">AutoCAD (Civil/Mech)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow-lg" style="border-width: 2px;">
+                <div class="modal-header border-0"><h5 class="modal-title text-danger fw-bold" id="dtTitle">Course Name</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <span class="badge-info" id="dtDur"></span>
+                        <span class="badge-info" id="dtEdu"></span>
+                    </div>
+                    <h6>Overview:</h6>
+                    <p id="dtDesc" class="text-secondary"></p>
+                </div>
+                <div class="modal-footer border-0"><a href="#admission" class="btn btn-danger w-100" data-bs-dismiss="modal">Apply for this Course</a></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 text-secondary border-top border-secondary mt-5">
+        <p>&copy; 2025 GTTI Rahim Yar Khan | Government of Punjab</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showDetails(name, duration, edu, desc) {
+            document.getElementById('dtTitle').innerText = name;
+            document.getElementById('dtDur').innerText = "Duration: " + duration;
+            document.getElementById('dtEdu').innerText = "Education: " + edu;
+            document.getElementById('dtDesc').innerText = desc;
+            
+            var detailMdl = new bootstrap.Modal(document.getElementById('detailModal'));
+            detailMdl.show();
+        }
+
+        document.getElementById('admissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Your application has been received. GTTI Admission Office will call you shortly!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
